@@ -1,9 +1,18 @@
 import pandas as pd 
 from sqlalchemy import create_engine 
 from urllib.parse import quote_plus
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+user = os.getenv("DB_USER")
+password = os.getenv("DB_PASSWORD")
+server = os.getenv("DB_SERVER")
+database = os.getenv("DB_NAME")
 
 
-def conect_to_database(user  = "SA",password = "Jontas46",server = "localhost:1433",database = "AdventureWorks2025",driver = quote_plus("ODBC Driver 18 for SQL Server")):
+def conect_to_database(user  = user,password = password,server = server,database = database,driver = quote_plus("ODBC Driver 18 for SQL Server")):
     concetion_string = (
         f"mssql+pyodbc://{user}:{password}@{server}/{database}"
         f"?driver={driver}&Encrypt=yes&TrustServerCertificate=yes"
